@@ -141,16 +141,17 @@ let () =
     end
   ) Site.{ cv = None; posts = []; projects = []; art = [] } md_files in
 
-  (* Sort posts by date descending *)
+  (* Sort posts and art by date descending *)
   let fm_of = Renderer.fm_of_page in
-  let sorted_posts =
+  let by_date_desc pages =
     List.sort (fun a b ->
       let da = Option.value ~default:"" (fm_of a).date in
       let db = Option.value ~default:"" (fm_of b).date in
       String.compare db da
-    ) site.posts
+    ) pages
   in
-  let site = { site with posts = sorted_posts } in
+  let site = { site with posts = by_date_desc site.posts;
+                         art = by_date_desc site.art } in
 
   (* Index pages *)
   let blog_index =

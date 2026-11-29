@@ -114,6 +114,7 @@ let fm_of_page = function
 let render_home ~base_url (site : Site.site) =
   let recent_posts    = List.filteri (fun i _ -> i < 5) site.posts in
   let recent_projects = List.filteri (fun i _ -> i < 5) site.projects in
+  let recent_art      = List.filteri (fun i _ -> i < 5) site.art in
   let post_items =
     List.map (fun p ->
       let fm = fm_of_page p in
@@ -129,6 +130,15 @@ let render_home ~base_url (site : Site.site) =
       li [ a ~a:[a_href ("/projects/" ^ fm.slug ^ "/")] [txt fm.title] ]
     ) recent_projects
   in
+  let art_items =
+    List.map (fun p ->
+      let fm = fm_of_page p in
+      let date_str = match fm.date with Some d -> " — " ^ d | None -> "" in
+      li [ a ~a:[a_href ("/art/" ^ fm.slug ^ "/")] [txt fm.title]
+         ; txt date_str
+         ]
+    ) recent_art
+  in
   let doc =
     page_shell ~title:"David Moulin" ~canonical:(base_url ^ "/")
       [ h1 [txt "David Moulin"]
@@ -142,6 +152,10 @@ let render_home ~base_url (site : Site.site) =
       ; (if project_items = [] then p [txt "Nothing yet."]
          else ul project_items)
       ; p [ a ~a:[a_href "/projects/"] [txt "All projects \xe2\x86\x92"] ]
+      ; h2 [txt "Art"]
+      ; (if art_items = [] then p [txt "Nothing yet."]
+         else ul art_items)
+      ; p [ a ~a:[a_href "/art/"] [txt "All art \xe2\x86\x92"] ]
       ]
   in
   to_string doc
