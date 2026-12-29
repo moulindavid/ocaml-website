@@ -1,20 +1,26 @@
 open Tyxml.Html
 
+let katex_dist = "https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/"
+let katex_integrity hash =
+  [ Unsafe.string_attrib "integrity" ("sha384-" ^ hash)
+  ; Unsafe.string_attrib "crossorigin" "anonymous"
+  ]
+
 let page_shell ?(with_math = false) ~title ~canonical content =
   let math_head =
     if not with_math then []
     else
-      [ link ~rel:[`Stylesheet]
-          ~href:"https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" ()
-      ; script ~a:[ Unsafe.string_attrib "defer" ""
-                  ; Unsafe.string_attrib "src"
-                      "https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" ]
+      [ link ~rel:[`Stylesheet] ~href:(katex_dist ^ "katex.min.css")
+          ~a:(katex_integrity "nlzWi9YwcXO4IOKWHnKc+U6Uh754Ql8KWUBUwJPgFpqCR0ChfpE448iLCZAkLg3z") ()
+      ; script ~a:([ Unsafe.string_attrib "defer" ""
+                   ; Unsafe.string_attrib "src" (katex_dist ^ "katex.min.js") ]
+                   @ katex_integrity "thazbaCpP+I6tVPDyFZFqjnu9Pqd1h2QBusTc8yYsmRgA5X1x4igiZRq5vt5BxU5")
           (txt "")
-      ; script ~a:[ Unsafe.string_attrib "defer" ""
-                  ; Unsafe.string_attrib "src"
-                      "https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
-                  ; Unsafe.string_attrib "onload"
-                      "renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})" ]
+      ; script ~a:([ Unsafe.string_attrib "defer" ""
+                   ; Unsafe.string_attrib "src" (katex_dist ^ "contrib/auto-render.min.js")
+                   ; Unsafe.string_attrib "onload"
+                       "renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})" ]
+                   @ katex_integrity "bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz")
           (txt "")
       ]
   in
