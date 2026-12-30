@@ -124,6 +124,11 @@ hr {
   margin: 2.5rem 0;
 }
 
+main.content ol {
+  padding-inline-start: 2rem;
+  margin-bottom: 1rem;
+}
+
 /* ── Post list (index pages) ── */
 ul {
   list-style: none;
